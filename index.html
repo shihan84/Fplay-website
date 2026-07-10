@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F-play — Professional Broadcast Playout System</title>
+  <meta name="description" content="F-play is a professional multi-channel broadcast playout and streaming platform developed by Itassist Broadcast Solutions." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --accent: #f59e0b;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --success: #22c55e;
+      --radius: 0.75rem;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      transition: transform 0.15s, box-shadow 0.15s;
+      border: 1px solid transparent;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--primary); color: white; box-shadow: 0 10px 25px rgba(99, 102, 241, 0.35); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { border-color: var(--surface-light); background: transparent; color: var(--text); }
+    .btn-outline:hover { background: var(--surface); }
+
+    header { position: sticky; top: 0; z-index: 50; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+    nav { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+    .logo { display: flex; align-items: center; gap: 0.75rem; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.03em; }
+    .logo span { color: var(--primary); }
+    .nav-links { display: flex; gap: 2rem; align-items: center; font-weight: 500; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero { padding: 6rem 0 0; text-align: center; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, rgba(99,102,241,0.18), transparent 60%);
+      pointer-events: none;
+    }
+    .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -0.03em; }
+    .hero h1 span { color: var(--primary); }
+    .hero p { font-size: 1.25rem; color: var(--muted); max-width: 720px; margin: 0 auto 2.5rem; }
+    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
+    .badge { display: inline-block; padding: 0.35rem 0.9rem; border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 0.875rem; font-weight: 600; margin-bottom: 1.5rem; }
+    .badge .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--success); margin-right: 0.5rem; box-shadow: 0 0 8px var(--success); }
+
+    .hero-screenshots { position: relative; width: 100%; padding: 2rem 0 4rem; overflow: hidden; }
+    .hero-screenshots::before, .hero-screenshots::after { content: ''; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2; pointer-events: none; }
+    .hero-screenshots::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
+    .hero-screenshots::after { right: 0; background: linear-gradient(to left, var(--bg), transparent); }
+    .scroll-track { display: flex; gap: 1.5rem; width: max-content; animation: scroll 30s linear infinite; }
+    .scroll-track:hover { animation-play-state: paused; }
+    .scroll-track img { height: 280px; width: auto; border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .section { padding: 5rem 0; }
+    .section-title { text-align: center; margin-bottom: 3rem; }
+    .section-title h2 { font-size: 2.25rem; font-weight: 800; margin-bottom: 0.75rem; }
+    .section-title p { color: var(--muted); font-size: 1.125rem; }
+
+    .grid { display: grid; gap: 1.5rem; }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); }
+    .grid-3col { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--primary); }
+    .card .icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(99,102,241,0.15); display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; font-size: 1.5rem; }
+    .card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .card p { color: var(--muted); }
+
+    .features-list { list-style: none; text-align: left; }
+    .features-list li { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0; color: var(--muted); border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .features-list li:last-child { border-bottom: none; }
+    .features-list li::before { content: '✓'; color: var(--success); font-weight: 700; }
+
+    .pricing-card { background: var(--surface); border-radius: var(--radius); padding: 2.5rem; text-align: center; border: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; }
+    .pricing-card.popular { border-color: var(--primary); position: relative; }
+    .pricing-card .popular-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--primary); color: white; padding: 0.25rem 0.9rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .pricing-card .plan-name { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .pricing-card .price { font-size: 3rem; font-weight: 800; color: var(--primary); margin: 0.5rem 0; }
+    .pricing-card .price span { font-size: 1rem; color: var(--muted); font-weight: 500; }
+    .pricing-card .plan-desc { color: var(--muted); margin-bottom: 1.5rem; }
+    .pricing-card .btn { margin-top: auto; justify-content: center; }
+
+    .company { background: var(--surface); padding: 3rem; border-radius: var(--radius); text-align: center; border: 1px solid rgba(255,255,255,0.05); }
+    .company h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; }
+    .company p { color: var(--muted); max-width: 700px; margin: 0 auto 1.5rem; }
+    .license { font-size: 0.875rem; color: var(--muted); border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1.5rem; margin-top: 1.5rem; }
+
+    .cta { text-align: center; padding: 5rem 0; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); background: radial-gradient(circle at 50%, rgba(99,102,241,0.08), transparent 60%); }
+    .cta h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
+    .cta p { color: var(--muted); max-width: 600px; margin: 0 auto 2rem; font-size: 1.125rem; }
+
+    footer { padding: 3rem 0; text-align: center; color: var(--muted); }
+    footer a { color: var(--text); text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .grid-2, .grid-3col { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.5rem; }
+      .scroll-track img { height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <a class="logo" href="#"><span>F</span>-play</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#use-cases">Use Cases</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#company">Company</a>
+      <a href="https://github.com/shihan84/Fplay" target="_blank" class="btn btn-primary">View on GitHub</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="badge"><span class="dot"></span>Developed by Itassist Broadcast Solutions</div>
+    <h1>Run your own <span>TV channels</span> in the cloud.</h1>
+    <p>F-play is a professional-grade, multi-channel broadcast playout and streaming system. Schedule playlists, ingest live sources, overlay logos and text, and broadcast to any RTMP/SRT destination.</p>
+    <div class="hero-actions">
+      <a href="https://github.com/shihan84/Fplay" target="_blank" class="btn btn-primary">Get Started on GitHub</a>
+      <a href="#features" class="btn btn-outline">Explore Features</a>
+    </div>
+  </div>
+  <div class="hero-screenshots">
+    <div class="scroll-track">
+      <img src="screenshots/dashboard.png" alt="Dashboard" />
+      <img src="screenshots/channels.png" alt="Channel Management" />
+      <img src="screenshots/playout-control.png" alt="Playout Controls" />
+      <img src="screenshots/settings.png" alt="Settings" />
+      <img src="screenshots/dashboard.png" alt="Dashboard" />
+      <img src="screenshots/channels.png" alt="Channel Management" />
+      <img src="screenshots/playout-control.png" alt="Playout Controls" />
+      <img src="screenshots/settings.png" alt="Settings" />
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Built for broadcasters</h2>
+      <p>Everything you need to operate a professional streaming workflow from a single dashboard.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="icon">▶️</div>
+        <h3>Multi-Channel Playout</h3>
+        <p>Run multiple 24/7 channels simultaneously with automated playlist looping, scheduled playback, and live source switching.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎥</div>
+        <h3>Live Input Streaming</h3>
+        <p>Pull live URLs from YouTube, Twitch, Facebook, or any RTMP/SRT source and rebroadcast to your own CDN.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎨</div>
+        <h3>Graphics & Overlays</h3>
+        <p>Add logos, text overlays, and dynamic graphics with scheduling, positioning, and opacity controls.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⚡</div>
+        <h3>Optimized Encoding</h3>
+        <p>Hardware-friendly H.264/AAC output with configurable resolution, bitrate, presets, and keyframe intervals.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🌐</div>
+        <h3>Web Dashboard</h3>
+        <p>Manage channels, playlists, media, and live sources from a responsive Next.js interface with real-time status updates.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🐳</div>
+        <h3>Docker-Ready</h3>
+        <p>Deploy in minutes with Docker Compose. Scalable architecture with realtime service, app API, and Caddy proxy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="use-cases" class="section" style="background: var(--surface);">
+  <div class="container">
+    <div class="section-title">
+      <h2>Perfect for</h2>
+      <p>From hobbyists to commercial operators, F-play adapts to your workflow.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>IPTV & OTT Operators</h3>
+        <ul class="features-list">
+          <li>Launch multiple linear channels</li>
+          <li>Deliver to any RTMP/SRT endpoint</li>
+          <li>As-run logging and scheduling</li>
+          <li>Channel branding and overlays</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Content Creators & Churches</h3>
+        <ul class="features-list">
+          <li>Automated 24/7 loop playback</li>
+          <li>YouTube playlist import</li>
+          <li>Logo and lower-third graphics</li>
+          <li>Remote management via web UI</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Simple, transparent pricing</h2>
+      <p>Commercial licenses with support and custom deployments available.</p>
+    </div>
+    <div class="grid grid-3col">
+      <div class="pricing-card">
+        <div class="plan-name">Starter</div>
+        <div class="price">$40 <span>/ month</span></div>
+        <p class="plan-desc">2 channel license with email support and updates.</p>
+        <ul class="features-list" style="margin-bottom: 1.5rem;">
+          <li>2 broadcast channels</li>
+          <li>720p / 2500 kbps output</li>
+          <li>Playlist & live source support</li>
+          <li>Standard support</li>
+        </ul>
+        <a href="mailto:info@itassist.one" class="btn btn-primary">Contact Sales</a>
+      </div>
+      <div class="pricing-card popular">
+        <div class="popular-badge">POPULAR</div>
+        <div class="plan-name">Professional</div>
+        <div class="price">$90 <span>/ month</span></div>
+        <p class="plan-desc">6 channel license with priority support and remote deployment.</p>
+        <ul class="features-list" style="margin-bottom: 1.5rem;">
+          <li>6 broadcast channels</li>
+          <li>720p / 2500 kbps output</li>
+          <li>Advanced graphics & overlays</li>
+          <li>Priority support</li>
+        </ul>
+        <a href="mailto:info@itassist.one" class="btn btn-primary">Contact Sales</a>
+      </div>
+      <div class="pricing-card">
+        <div class="plan-name">Enterprise</div>
+        <div class="price">Custom</div>
+        <p class="plan-desc">10+ channels, custom integrations, and dedicated deployment.</p>
+        <ul class="features-list" style="margin-bottom: 1.5rem;">
+          <li>Unlimited channels</li>
+          <li>Custom resolutions & bitrates</li>
+          <li>On-premise or cloud deployment</li>
+          <li>Dedicated support</li>
+        </ul>
+        <a href="mailto:info@itassist.one" class="btn btn-outline">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="company" class="section" style="background: var(--surface);">
+  <div class="container">
+    <div class="section-title">
+      <h2>About the company</h2>
+      <p>Built by a team that understands broadcast.</p>
+    </div>
+    <div class="company">
+      <h3>Itassist Broadcast Solutions</h3>
+      <p>F-play is developed and maintained by <strong>Itassist Broadcast Solutions</strong>, a company focused on professional broadcast playout, streaming, and media workflow solutions. Our platform combines FFmpeg reliability with a modern web interface to help broadcasters, IPTV operators, and content creators launch and manage linear channels.</p>
+      <p>For licensing, support, or custom deployments, contact <a href="mailto:info@itassist.one" style="color: var(--primary);">info@itassist.one</a>.</p>
+      <div class="license">
+        <strong>License</strong><br />
+        © 2025–2026 Itassist Broadcast Solutions. All rights reserved. This software is proprietary and confidential. No part of this software may be reproduced, distributed, or transmitted without prior written permission. For licensing inquiries, contact <a href="mailto:info@itassist.one">info@itassist.one</a>.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2>Ready to start streaming?</h2>
+    <p>Clone the repository, run <code>docker compose up</code>, and launch your first channel in minutes.</p>
+    <a href="https://github.com/shihan84/Fplay" target="_blank" class="btn btn-primary">Get F-play on GitHub</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© <span id="year"></span> F-play. A product of <strong>Itassist Broadcast Solutions</strong>.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
