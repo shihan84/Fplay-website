@@ -1,14 +1,19 @@
 # F-play Website
 
-Public sales and landing page for **F-play** — the professional multi-channel broadcast playout system by Itassist Broadcast Solutions.
+Public sales and landing page for **F-play** — the SaaS multi-channel broadcast playout, EPG generation, and streaming platform by Itassist Broadcast Solutions.
 
-This repository contains the marketing website only. The source code is kept in a separate private repository.
+## Features Highlighted
+
+- 12 independent modules (Channels, Media, Playlist, Playout, Scheduler, EPG, Overlays, Health, Telegram, VPN, Logs, Domains)
+- Multi-tenant SaaS with organization management
+- Per-org and per-user module access control
+- EPG XMLTV feed hosting with public URLs
+- Multi-format EPG import (PDF, XML, JSON)
+- Module-based pricing tiers
 
 ## Live Site
 
-Once GitHub Pages is enabled, the site will be available at:
-
-`https://shihan84.github.io/Fplay-website`
+Available at: `https://fplay.groktvlive.com`
 
 ## Company
 

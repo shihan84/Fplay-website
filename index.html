@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>F-play — Professional Broadcast Playout System</title>
-  <meta name="description" content="F-play is a professional multi-channel broadcast playout and streaming platform developed by Itassist Broadcast Solutions." />
+  <title>F-play — SaaS Broadcast Playout & EPG Platform</title>
+  <meta name="description" content="F-play is a SaaS multi-channel broadcast playout, EPG generation, and streaming platform with module-based access control. Developed by Itassist Broadcast Solutions." />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -134,6 +134,7 @@
     <a class="logo" href="#"><span>F</span>-play</a>
     <div class="nav-links">
       <a href="#features">Features</a>
+      <a href="#saas">SaaS</a>
       <a href="#use-cases">Use Cases</a>
       <a href="#pricing">Pricing</a>
       <a href="#company">Company</a>
@@ -143,9 +144,9 @@
 
 <section class="hero">
   <div class="container">
-    <div class="badge"><span class="dot"></span>Developed by Itassist Broadcast Solutions</div>
+    <div class="badge"><span class="dot"></span>SaaS Platform by Itassist Broadcast Solutions</div>
     <h1>Run your own <span>TV channels</span> in the cloud.</h1>
-    <p>F-play is a professional-grade, multi-channel broadcast playout and streaming system. Schedule playlists, ingest live sources, overlay logos and text, and broadcast to any RTMP/SRT destination.</p>
+    <p>F-play is a professional SaaS multi-channel broadcast playout, EPG generation, and streaming platform. Schedule playlists, ingest live sources, generate Gracenote-compatible EPG, overlay graphics, and broadcast to any RTMP/SRT destination — all with module-based access control.</p>
     <div class="hero-actions">
       <a href="mailto:info@itassist.one" class="btn btn-primary">Request a Demo</a>
       <a href="#features" class="btn btn-outline">Explore Features</a>
@@ -168,51 +169,122 @@
 <section id="features" class="section">
   <div class="container">
     <div class="section-title">
-      <h2>Built for broadcasters</h2>
-      <p>Everything you need to operate a professional streaming workflow from a single dashboard.</p>
+      <h2>12 modules. One platform.</h2>
+      <p>Enable only what you need. Each module is independently controlled per organization and per user.</p>
     </div>
     <div class="grid grid-3">
       <div class="card">
-        <div class="icon">▶️</div>
-        <h3>Multi-Channel Playout</h3>
-        <p>Run multiple 24/7 channels simultaneously with automated playlist looping, scheduled playback, and live source switching.</p>
+        <div class="icon">📺</div>
+        <h3>Channels</h3>
+        <p>Create and manage multiple TV channels with individual settings, status monitoring, and color-coded organization.</p>
       </div>
       <div class="card">
-        <div class="icon">🎥</div>
-        <h3>Live Input Streaming</h3>
-        <p>Pull live URLs from YouTube, Twitch, Facebook, or any RTMP/SRT source and rebroadcast to your own CDN.</p>
+        <div class="icon">🎬</div>
+        <h3>Media Library</h3>
+        <p>Upload and organize video, audio, and image assets. Scan directories, download media, and manage metadata.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📋</div>
+        <h3>Playlist Editor</h3>
+        <p>Build playlists with drag-and-drop reordering, transitions, in/out points, and live source insertion.</p>
+      </div>
+      <div class="card">
+        <div class="icon">▶️</div>
+        <h3>Playout Controls</h3>
+        <p>Start, stop, and monitor channel streams in real-time. Auto-recovery, filler modes, and loop playback.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🕐</div>
+        <h3>Time Scheduler</h3>
+        <p>Schedule playlists by day of week and time range. Overlap detection, priority ordering, and date ranges.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📰</div>
+        <h3>EPG Creator</h3>
+        <p>Gracenote-compatible EPG generation with PDF import, XMLTV export, JSON export, and public XML feed hosting.</p>
       </div>
       <div class="card">
         <div class="icon">🎨</div>
         <h3>Graphics & Overlays</h3>
-        <p>Add logos, text overlays, and dynamic graphics with scheduling, positioning, and opacity controls.</p>
+        <p>Add logos, text overlays, and dynamic graphics with scheduling, positioning, opacity, and sequence support.</p>
       </div>
       <div class="card">
-        <div class="icon">⚡</div>
-        <h3>Optimized Encoding</h3>
-        <p>Hardware-friendly H.264/AAC output with configurable resolution, bitrate, presets, and keyframe intervals.</p>
+        <div class="icon">📊</div>
+        <h3>Health Monitor</h3>
+        <p>Real-time dashboard showing bitrate, FPS, CPU usage, and stream health per channel with alerts.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔔</div>
+        <h3>Telegram Alerts</h3>
+        <p>Push real-time channel status alerts, error notifications, and broadcast events to Telegram channels.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔒</div>
+        <h3>VPN Tunnels</h3>
+        <p>Per-channel WireGuard VPN egress tunnels for secure source ingestion from restricted networks.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📜</div>
+        <h3>As-Run Logs</h3>
+        <p>Broadcast compliance logging with per-channel as-run reports, CSV export, and status filtering.</p>
       </div>
       <div class="card">
         <div class="icon">🌐</div>
-        <h3>Web Dashboard</h3>
-        <p>Manage channels, playlists, media, and live sources from a responsive Next.js interface with real-time status updates.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🐳</div>
-        <h3>Docker-Ready</h3>
-        <p>Deploy in minutes with Docker Compose. Scalable architecture with realtime service, app API, and Caddy proxy.</p>
+        <h3>Domains & SSL</h3>
+        <p>Manage custom domains and SSL certificates with automatic Caddy reverse proxy configuration.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="use-cases" class="section" style="background: var(--surface);">
+<section id="saas" class="section" style="background: var(--surface);">
+  <div class="container">
+    <div class="section-title">
+      <h2>Built for multi-tenant SaaS</h2>
+      <p>Organizations, module-based access control, and per-user overrides.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="icon">🏢</div>
+        <h3>Organization Management</h3>
+        <p>Create organizations with custom channel limits, module toggles, and branded dashboards. Each org gets its own isolated channel set.</p>
+      </div>
+      <div class="card">
+        <div class="icon">�️</div>
+        <h3>Module Access Control</h3>
+        <p>Enable or disable any of the 12 modules per organization. Users get only the features their org has licensed — no more, no less.</p>
+      </div>
+      <div class="card">
+        <div class="icon">👤</div>
+        <h3>User Module Overrides</h3>
+        <p>Grant or revoke individual modules per user within an organization. Fine-grained control for operators, editors, and viewers.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📡</div>
+        <h3>EPG XML Feed Hosting</h3>
+        <p>Public XMLTV-compatible XML feed URLs for each channel. Set-top boxes and Gracenote can fetch EPG data directly from your server.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📥</div>
+        <h3>Multi-Format EPG Import</h3>
+        <p>Import EPG schedules from PDF (FPC), XMLTV XML, or JSON files. Auto-parse program metadata, dates, and commercial break absorption.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🐳</div>
+        <h3>Docker-Ready Deployment</h3>
+        <p>Deploy in minutes with Docker Compose. Scalable architecture with Next.js app, realtime service, and Caddy proxy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="use-cases" class="section">
   <div class="container">
     <div class="section-title">
       <h2>Perfect for</h2>
-      <p>From hobbyists to commercial operators, F-play adapts to your workflow.</p>
+      <p>From single-channel creators to multi-org SaaS operators, F-play adapts to your workflow.</p>
     </div>
-    <div class="grid grid-2">
+    <div class="grid grid-3">
       <div class="card">
         <h3>IPTV & OTT Operators</h3>
         <ul class="features-list">
@@ -220,6 +292,7 @@
           <li>Deliver to any RTMP/SRT endpoint</li>
           <li>As-run logging and scheduling</li>
           <li>Channel branding and overlays</li>
+          <li>EPG generation and XML feed hosting</li>
         </ul>
       </div>
       <div class="card">
@@ -229,6 +302,17 @@
           <li>YouTube playlist import</li>
           <li>Logo and lower-third graphics</li>
           <li>Remote management via web UI</li>
+          <li>Telegram alerts for stream status</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>SaaS Resellers & MSPs</h3>
+        <ul class="features-list">
+          <li>Multi-organization tenant isolation</li>
+          <li>Per-org module licensing</li>
+          <li>Per-user module overrides</li>
+          <li>Custom channel limits per org</li>
+          <li>Branded dashboards per client</li>
         </ul>
       </div>
     </div>
@@ -239,18 +323,18 @@
   <div class="container">
     <div class="section-title">
       <h2>Simple, transparent pricing</h2>
-      <p>Commercial licenses with support and custom deployments available.</p>
+      <p>Pay for the channels and modules you need. Scale up anytime.</p>
     </div>
     <div class="grid grid-3col">
       <div class="pricing-card">
         <div class="plan-name">Starter</div>
         <div class="price">$40 <span>/ month</span></div>
-        <p class="plan-desc">2 channel license with email support and updates.</p>
+        <p class="plan-desc">2 channels with core modules. Perfect for single-channel operators.</p>
         <ul class="features-list" style="margin-bottom: 1.5rem;">
           <li>2 broadcast channels</li>
+          <li>Channels, Media, Playlist, Playout</li>
           <li>720p / 2500 kbps output</li>
-          <li>Playlist & live source support</li>
-          <li>Standard support</li>
+          <li>Standard email support</li>
         </ul>
         <a href="mailto:info@itassist.one" class="btn btn-primary">Contact Sales</a>
       </div>
@@ -258,24 +342,27 @@
         <div class="popular-badge">POPULAR</div>
         <div class="plan-name">Professional</div>
         <div class="price">$90 <span>/ month</span></div>
-        <p class="plan-desc">6 channel license with priority support and remote deployment.</p>
+        <p class="plan-desc">6 channels with EPG, Scheduler, and Graphics. For growing broadcasters.</p>
         <ul class="features-list" style="margin-bottom: 1.5rem;">
           <li>6 broadcast channels</li>
-          <li>720p / 2500 kbps output</li>
-          <li>Advanced graphics & overlays</li>
+          <li>All Starter modules + EPG Creator</li>
+          <li>Time Scheduler + Graphics & Overlays</li>
+          <li>EPG XML feed hosting</li>
           <li>Priority support</li>
         </ul>
         <a href="mailto:info@itassist.one" class="btn btn-primary">Contact Sales</a>
       </div>
       <div class="pricing-card">
-        <div class="plan-name">Enterprise</div>
+        <div class="plan-name">Enterprise / SaaS</div>
         <div class="price">Custom</div>
-        <p class="plan-desc">10+ channels, custom integrations, and dedicated deployment.</p>
+        <p class="plan-desc">Unlimited channels, all 12 modules, multi-org SaaS with per-user control.</p>
         <ul class="features-list" style="margin-bottom: 1.5rem;">
-          <li>Unlimited channels</li>
-          <li>Custom resolutions & bitrates</li>
-          <li>On-premise or cloud deployment</li>
-          <li>Dedicated support</li>
+          <li>Unlimited channels & organizations</li>
+          <li>All 12 modules unlocked</li>
+          <li>Module access control per org/user</li>
+          <li>VPN Tunnels, Health Monitor, Logs</li>
+          <li>Telegram Alerts, Domains & SSL</li>
+          <li>Dedicated support & deployment</li>
         </ul>
         <a href="mailto:info@itassist.one" class="btn btn-outline">Contact Sales</a>
       </div>
@@ -291,7 +378,7 @@
     </div>
     <div class="company">
       <h3>Itassist Broadcast Solutions</h3>
-      <p>F-play is developed and maintained by <strong>Itassist Broadcast Solutions</strong>, a company focused on professional broadcast playout, streaming, and media workflow solutions. Our platform combines FFmpeg reliability with a modern web interface to help broadcasters, IPTV operators, and content creators launch and manage linear channels.</p>
+      <p>F-play is developed and maintained by <strong>Itassist Broadcast Solutions</strong>, a company focused on professional broadcast playout, streaming, EPG generation, and media workflow solutions. Our SaaS platform combines FFmpeg reliability with a modern Next.js web interface to help broadcasters, IPTV operators, content creators, and SaaS resellers launch and manage linear channels with module-based access control.</p>
       <p>For licensing, support, or custom deployments, contact <a href="mailto:info@itassist.one" style="color: var(--primary);">info@itassist.one</a>.</p>
       <div class="license">
         <strong>License</strong><br />
