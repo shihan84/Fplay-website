@@ -147,7 +147,7 @@
   <div class="container">
     <div class="badge"><span class="dot"></span>SaaS Platform by Itassist Broadcast Solutions</div>
     <h1>Run your own <span>TV channels</span> in the cloud.</h1>
-    <p>F-play is a professional SaaS multi-channel broadcast playout, EPG generation, and streaming platform. Schedule playlists, ingest live sources, generate Gracenote-compatible EPG, overlay graphics, and broadcast to any RTMP/SRT destination — all with module-based access control.</p>
+    <p>F-play is a professional SaaS multi-channel broadcast playout, EPG generation, and streaming platform. Schedule playlists, ingest live sources, generate XMLTV-compatible EPG, overlay graphics, and broadcast to any RTMP/SRT destination — all with module-based access control.</p>
     <div class="hero-actions">
       <a href="mailto:info@itassist.one" class="btn btn-primary">Request a Demo</a>
       <a href="#features" class="btn btn-outline">Explore Features</a>
@@ -202,7 +202,7 @@
       <div class="card">
         <div class="icon">📰</div>
         <h3>EPG Creator</h3>
-        <p>Gracenote-compatible EPG generation with PDF import, XMLTV export, JSON export, and public XML feed hosting.</p>
+        <p>XMLTV-compatible EPG generation with PDF import, XMLTV export, JSON export, and public XML feed hosting.</p>
       </div>
       <div class="card">
         <div class="icon">🎨</div>
@@ -263,7 +263,7 @@
       <div class="card">
         <div class="icon">📡</div>
         <h3>EPG XML Feed Hosting</h3>
-        <p>Public XMLTV-compatible XML feed URLs for each channel. Set-top boxes and Gracenote can fetch EPG data directly from your server.</p>
+        <p>Public XMLTV-compatible XML feed URLs for each channel. Set-top boxes and EPG aggregators can fetch EPG data directly from your server.</p>
       </div>
       <div class="card">
         <div class="icon">📥</div>
@@ -283,13 +283,13 @@
   <div class="container">
     <div class="section-title">
       <h2>SCTE-35 Ad Marker Injection</h2>
-      <p>Industry-standard SCTE-35 splice insert markers for commercial ad break signaling. Fully integrated with TSDuck.</p>
+      <p>Industry-standard SCTE-35 splice insert markers for commercial ad break signaling. Fully integrated into the streaming pipeline.</p>
     </div>
     <div class="grid grid-3">
       <div class="card">
         <div class="icon">🎯</div>
-        <h3>TSDuck (tsp) Integration</h3>
-        <p>Full TSDuck pipeline with spliceinject plugin. MPEG-TS stream flows from FFmpeg encoder through tsp to SRT server with real-time SCTE-35 marker injection — no stream restart needed.</p>
+        <h3>Pipeline Integration</h3>
+        <p>MPEG-TS stream flows from FFmpeg encoder through the SCTE-35 injection stage to SRT server with real-time marker injection — no stream restart needed.</p>
       </div>
       <div class="card">
         <div class="icon">⚡</div>
@@ -319,8 +319,8 @@
     </div>
     <div style="text-align: center; margin-top: 2rem;">
       <div style="display: inline-block; background: var(--surface); border: 1px solid rgba(255,255,255,0.05); border-radius: var(--radius); padding: 1.5rem 2rem; font-family: monospace; font-size: 0.875rem; color: var(--muted); text-align: left;">
-        <span style="color: var(--success);">FFmpeg Decoder</span> → <span style="color: var(--primary);">FIFO</span> → <span style="color: var(--accent);">FFmpeg Encoder</span> → <span style="color: var(--text);">tsp (TSDuck)</span> → <span style="color: var(--success);">SRT Server</span><br />
-        <span style="color: var(--muted); font-size: 0.75rem;">SCTE-35 markers injected at tsp stage via spliceinject plugin</span>
+        <span style="color: var(--success);">FFmpeg Decoder</span> → <span style="color: var(--primary);">FIFO</span> → <span style="color: var(--accent);">FFmpeg Encoder</span> → <span style="color: var(--text);">SCTE-35 Injector</span> → <span style="color: var(--success);">SRT Server</span><br />
+        <span style="color: var(--muted); font-size: 0.75rem;">SCTE-35 markers injected in-line during stream processing</span>
       </div>
     </div>
   </div>
