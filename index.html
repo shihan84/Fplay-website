@@ -135,6 +135,7 @@
     <div class="nav-links">
       <a href="#features">Features</a>
       <a href="#saas">SaaS</a>
+      <a href="#scte35">SCTE-35</a>
       <a href="#use-cases">Use Cases</a>
       <a href="#pricing">Pricing</a>
       <a href="#company">Company</a>
@@ -278,6 +279,53 @@
   </div>
 </section>
 
+<section id="scte35" class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>SCTE-35 Ad Marker Injection</h2>
+      <p>Industry-standard SCTE-35 splice insert markers for commercial ad break signaling. Fully integrated with TSDuck.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="icon">🎯</div>
+        <h3>TSDuck (tsp) Integration</h3>
+        <p>Full TSDuck pipeline with spliceinject plugin. MPEG-TS stream flows from FFmpeg encoder through tsp to SRT server with real-time SCTE-35 marker injection — no stream restart needed.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⚡</div>
+        <h3>5 Cue Types</h3>
+        <p>Supports preroll (advance notice), cue_out (start ad break), cue_in (end ad break), cue_crash (emergency return), and time_signal markers. Auto-return and manual control modes.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📡</div>
+        <h3>Real-Time Injection</h3>
+        <p>Marker XML files are polled every 500ms from shared memory. PTS-accurate timing with 90,000 Hz clock. Files auto-deleted after injection for one-shot operation.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>Splice Monitor</h3>
+        <p>Real-time SCTE-35 event monitoring with JSON-line output. Track splice events, PTS timestamps, and out-of-network status via Socket.IO for dashboard display.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔄</div>
+        <h3>PTS Restamping</h3>
+        <p>Automatic PTS continuity restamping after splice operations. Maintains timestamp consistency across ad breaks for compliant receiver playback.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📺</div>
+        <h3>DVB Service Info</h3>
+        <p>Injects SDT (Service Description Table) with channel name and provider, PMT with CUEI program info identifier, and SCTE-35 PID registration for full DVB compliance.</p>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 2rem;">
+      <div style="display: inline-block; background: var(--surface); border: 1px solid rgba(255,255,255,0.05); border-radius: var(--radius); padding: 1.5rem 2rem; font-family: monospace; font-size: 0.875rem; color: var(--muted); text-align: left;">
+        <span style="color: var(--success);">FFmpeg Decoder</span> → <span style="color: var(--primary);">FIFO</span> → <span style="color: var(--accent);">FFmpeg Encoder</span> → <span style="color: var(--text);">tsp (TSDuck)</span> → <span style="color: var(--success);">SRT Server</span><br />
+        <span style="color: var(--muted); font-size: 0.75rem;">SCTE-35 markers injected at tsp stage via spliceinject plugin</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="use-cases" class="section">
   <div class="container">
     <div class="section-title">
@@ -290,6 +338,7 @@
         <ul class="features-list">
           <li>Launch multiple linear channels</li>
           <li>Deliver to any RTMP/SRT endpoint</li>
+          <li>SCTE-35 ad marker injection</li>
           <li>As-run logging and scheduling</li>
           <li>Channel branding and overlays</li>
           <li>EPG generation and XML feed hosting</li>
@@ -360,6 +409,7 @@
           <li>Unlimited channels & organizations</li>
           <li>All 12 modules unlocked</li>
           <li>Module access control per org/user</li>
+          <li>SCTE-35 ad marker injection</li>
           <li>VPN Tunnels, Health Monitor, Logs</li>
           <li>Telegram Alerts, Domains & SSL</li>
           <li>Dedicated support & deployment</li>
